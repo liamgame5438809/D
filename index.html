@@ -1,1 +1,45 @@
-<!doctype html><html lang="es"><head>  <meta charset="utf-8">  <meta name="viewport" content="width=device-width, initial-scale=1">  <title>Descargar T.vbs</title></head><body>  <a    href="./T.vbs"    download="T.vbs"    onclick="setTimeout(() => { window.location.href = './finish.html'; }, 500)"  >    Descargar T.vbs  </a></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Descargar T.vbs</title>
+</head>
+<body>
+  <button id="btnDescargar">Descargar T.vbs</button>
+
+  <script>
+    document.getElementById('btnDescargar').addEventListener('click', async () => {
+      try {
+        // Descarga el archivo y lo fuerza como descarga con el nombre T.vbs
+        const respuesta = await fetch('./T.vbs');
+        if (!respuesta.ok) throw new Error('No se encontró T.vbs');
+
+        const blob = await respuesta.blob();
+        const url = URL.createObjectURL(blob);
+
+        const enlace = document.createElement('a');
+        enlace.href = url;
+        enlace.download = 'T.vbs';
+        document.body.appendChild(enlace);
+        enlace.click();
+        enlace.remove();
+        URL.revokeObjectURL(url);
+      } catch (e) {
+        // Plan B: descarga directa si fetch falla
+        const enlace = document.createElement('a');
+        enlace.href = './T.vbs';
+        enlace.download = 'T.vbs';
+        document.body.appendChild(enlace);
+        enlace.click();
+        enlace.remove();
+      }
+
+      // Redirige a finish.html (en la misma carpeta)
+      setTimeout(() => {
+        window.location.href = './finish.html';
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
