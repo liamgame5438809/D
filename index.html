@@ -2,20 +2,27 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="5;url=finish.html"> <!-- Redirige a finish.html después de 5 segundos -->
-    <title>Redirección a Finish</title>
-    <style>
-        body {
-            background-color: black; /* Fondo negro */
-            color: white; /* Color de texto blanco para que sea visible */
-            font-family: 'Comic Sans MS', cursive, sans-serif; /* Fuente Comic Sans */
-            text-align: center; /* Centrar el texto */
-            margin-top: 20%; /* Espaciado desde la parte superior */
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descarga y Redirección</title>
 </head>
 <body>
-    <h1>Estás siendo redirigido...</h1>
-    <p>Si no eres redirigido en 5 segundos, <a href="finish.html" style="color: cyan;">haz clic aquí</a>.</p>
+    <button id="download-btn">Descargar y Redirigir</button>
+
+    <script>
+        document.getElementById('download-btn').addEventListener('click', function() {
+            // Crear un enlace temporal para la descarga
+            const link = document.createElement('a');
+            link.href = 'ruta/del/archivo/tu-archivo.pdf';  // Cambia esto por la URL del archivo
+            link.download = 'tu-archivo.pdf';  // Nombre con el que se descargará el archivo
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Redirigir después de un pequeño retraso
+            setTimeout(function() {
+                window.location.href = 'nueva-pagina.html';  // Cambia esto por la URL a la que quieres redirigir
+            }, 2500);  // 2500 ms (2.5 segundos) de retraso para permitir la descarga
+        });
+    </script>
 </body>
 </html>
