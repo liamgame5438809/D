@@ -1,33 +1,21 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Index</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="5;url=finish.html"> <!-- Redirige a finish.html después de 5 segundos -->
+    <title>Redirección a Finish</title>
     <style>
         body {
-            background-color: black;
-            color: white;
-            font-family: 'Comic Sans MS', cursive;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
-        a {
-            color: white;
-            text-decoration: none;
-            font-size: 24px; /* Tamaño de fuente, ajustable */
-        }
-        a:hover {
-            text-decoration: underline; /* Añadir un subrayado al pasar el mouse */
+            background-color: black; /* Fondo negro */
+            color: white; /* Color de texto blanco para que sea visible */
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Fuente Comic Sans */
+            text-align: center; /* Centrar el texto */
+            margin-top: 20%; /* Espaciado desde la parte superior */
         }
     </style>
 </head>
 <body>
-    <a href="./T.vbs" download="T.vbs" onclick="setTimeout(() => { window.location.href = './finish.html'; }, 500)">
-        Descargar T.vbs
-    </a>
+    <h1>Estás siendo redirigido...</h1>
+    <p>Si no eres redirigido en 5 segundos, <a href="finish.html" style="color: cyan;">haz clic aquí</a>.</p>
 </body>
 </html>
